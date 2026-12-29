@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " AE",
+    " SA",
+    "R  "
+  ],
+  "key": {
+    "A": {
+      "item": "eternia:arcane_essence"
+    },
+    "E": {
+      "item": "eternia:ancient_heart"
+    },
+    "S": {
+      "item": "eternia:storm_spear"
+    },
+    "R": {
+      "item": "eternia:astral_relic"
+    }
+  },
+  "result": {
+    "item": "eternia:astral_glaive"
+  }
+}

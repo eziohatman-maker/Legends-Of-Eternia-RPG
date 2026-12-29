@@ -1,0 +1,56 @@
+package com.eternia.legends.world;
+
+import com.eternia.legends.Eternia;
+import com.eternia.legends.core.ModRegistry;
+import net.minecraft.core.BlockPos;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.RandomSource;
+import net.minecraft.world.level.WorldGenLevel;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+
+/** Santuario en ruinas: plataforma, cuatro pilares rotos, cristal central y cofre. */
+public class RuinFeature extends Feature<NoneFeatureConfiguration> {
+    public RuinFeature() { super(NoneFeatureConfiguration.CODEC); }
+
+    @Override
+    public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> context) {
+        WorldGenLevel level = context.level();
+        BlockPos base = context.origin().below();
+        if (!level.getBlockState(base).getFluidState().isEmpty()) return false;
+        RandomSource r = context.random();
+
+        for (int x = -4; x <= 4; x++) {
+            for (int z = -4; z <= 4; z++) {
+                if (Math.abs(x) + Math.abs(z) > 6) continue;
+                BlockState floor = r.nextInt(3) == 0 ? Blocks.MOSSY_STONE_BRICKS.defaultBlockState()
+                        : r.nextInt(4) == 0 ? Blocks.CRACKED_STONE_BRICKS.defaultBlockState()
+                        : Blocks.STONE_BRICKS.defaultBlockState();
+                setBlock(level, base.offset(x, 0, z), floor);
+                setBlock(level, base.offset(x, -1, z), Blocks.COBBLESTONE.defaultBlockState());
+                for (int y = 1; y <= 5; y++) setBlock(level, base.offset(x, y, z), Blocks.AIR.defaultBlockState());
+            }
+        }
+        for (int x = -3; x <= 3; x += 6) {
+            for (int z = -3; z <= 3; z += 6) {
+                int height = 2 + r.nextInt(4);
+                for (int y = 1; y <= height; y++) {
+                    setBlock(level, base.offset(x, y, z), Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
+                }
+                setBlock(level, base.offset(x, height + 1, z), Blocks.SOUL_LANTERN.defaultBlockState());
+            }
+        }
+        setBlock(level, base.above(), Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
+        setBlock(level, base.above(2), ModRegistry.CRYSTAL_BLOCK.get().defaultBlockState());
+        BlockPos chest = base.offset(0, 1, 2);
+        setBlock(level, chest, Blocks.CHEST.defaultBlockState());
+        if (level.getBlockEntity(chest) instanceof RandomizableContainerBlockEntity container) {
+            container.setLootTable(new ResourceLocation(Eternia.MODID, "chests/ruin"), r.nextLong());
+        }
+        return true;
+    }
+}

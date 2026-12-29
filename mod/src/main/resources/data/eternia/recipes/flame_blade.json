@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "D",
+  "D",
+  "B"
+ ],
+ "key": {
+  "D": {
+   "item": "eternia:dragon_scale"
+  },
+  "B": {
+   "item": "minecraft:blaze_rod"
+  }
+ },
+ "result": {
+  "item": "eternia:flame_blade",
+  "count": 1
+ }
+}

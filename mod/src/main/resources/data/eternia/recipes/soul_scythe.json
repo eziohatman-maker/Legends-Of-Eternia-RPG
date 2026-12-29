@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "CG",
+  " S",
+  " S"
+ ],
+ "key": {
+  "C": {
+   "item": "eternia:eternal_crystal"
+  },
+  "G": {
+   "item": "eternia:golem_core"
+  },
+  "S": {
+   "item": "minecraft:stick"
+  }
+ },
+ "result": {
+  "item": "eternia:soul_scythe",
+  "count": 1
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " C ",
+  "CBC",
+  " C "
+ ],
+ "key": {
+  "C": {
+   "item": "eternia:eternal_crystal"
+  },
+  "B": {
+   "item": "eternia:crystal_block"
+  }
+ },
+ "result": {
+  "item": "eternia:ancient_heart",
+  "count": 1
+ }
+}

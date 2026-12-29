@@ -1,0 +1,7 @@
+{
+  "parent": "eternia:item/storm_spear",
+  "textures": {
+    "c": "eternia:item/mat_astral",
+    "particle": "eternia:item/mat_astral"
+  }
+}

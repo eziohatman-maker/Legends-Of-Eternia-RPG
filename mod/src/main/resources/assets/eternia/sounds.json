@@ -1,0 +1,62 @@
+{
+  "cast": {
+    "subtitle": "subtitles.eternia.cast",
+    "sounds": [
+      "eternia:cast"
+    ]
+  },
+  "level_up": {
+    "subtitle": "subtitles.eternia.level_up",
+    "sounds": [
+      "eternia:level_up"
+    ]
+  },
+  "discovery": {
+    "subtitle": "subtitles.eternia.discovery",
+    "sounds": [
+      "eternia:discovery"
+    ]
+  },
+  "stalker_idle": {
+    "subtitle": "subtitles.eternia.stalker_idle",
+    "sounds": [
+      "eternia:stalker_idle"
+    ]
+  },
+  "stalker_hurt": {
+    "subtitle": "subtitles.eternia.stalker_hurt",
+    "sounds": [
+      "eternia:stalker_hurt"
+    ]
+  },
+  "stag_idle": {
+    "subtitle": "subtitles.eternia.stag_idle",
+    "sounds": [
+      "eternia:stag_idle"
+    ]
+  },
+  "spell_fire": {
+    "subtitle": "subtitles.eternia.spell_fire",
+    "sounds": [
+      "eternia:spell_fire"
+    ]
+  },
+  "spell_frost": {
+    "subtitle": "subtitles.eternia.spell_frost",
+    "sounds": [
+      "eternia:spell_frost"
+    ]
+  },
+  "spell_zap": {
+    "subtitle": "subtitles.eternia.spell_zap",
+    "sounds": [
+      "eternia:spell_zap"
+    ]
+  },
+  "spell_dark": {
+    "subtitle": "subtitles.eternia.spell_dark",
+    "sounds": [
+      "eternia:spell_dark"
+    ]
+  }
+}

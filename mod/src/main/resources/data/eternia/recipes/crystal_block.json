@@ -1,0 +1,17 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SSS",
+  "SSS",
+  "SSS"
+ ],
+ "key": {
+  "S": {
+   "item": "eternia:crystal_shard"
+  }
+ },
+ "result": {
+  "item": "eternia:crystal_block",
+  "count": 1
+ }
+}
