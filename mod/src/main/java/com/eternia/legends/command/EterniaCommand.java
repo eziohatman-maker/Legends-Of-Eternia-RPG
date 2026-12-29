@@ -6,6 +6,7 @@ import com.eternia.legends.magic.Magic;
 import com.eternia.legends.network.Network;
 import com.eternia.legends.player.PlayerData;
 import com.eternia.legends.player.PlayerDataProvider;
+import com.eternia.legends.quest.GuidedMissions;
 import com.eternia.legends.race.Branch;
 import com.eternia.legends.race.Evolution;
 import com.eternia.legends.race.Lineage;
@@ -17,12 +18,17 @@ import com.eternia.legends.player.PlayerProgress;
 import com.eternia.legends.player.Stat;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.IntegerArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.npc.Villager;
+import net.minecraft.world.entity.npc.VillagerProfession;
+import com.eternia.legends.event.QuestGiverEvents;
 
 public final class EterniaCommand {
 
@@ -77,6 +83,24 @@ public final class EterniaCommand {
                     return 1;
                 }))
                 .then(Commands.literal("stats").executes(c -> show(c.getSource())))
+                .then(Commands.literal("mision")
+                        .executes(c -> {
+                            GuidedMissions.talk(c.getSource().getPlayerOrException());
+                            return 1;
+                        })
+                        .then(Commands.literal("aceptar")
+                                .then(Commands.argument("id", StringArgumentType.word())
+                                        .executes(c -> GuidedMissions.accept(
+                                                c.getSource().getPlayerOrException(),
+                                                StringArgumentType.getString(c, "id")) ? 1 : 0)))
+                        .then(Commands.literal("seguir").executes(c ->
+                                GuidedMissions.follow(c.getSource().getPlayerOrException()) ? 1 : 0))
+                        .then(Commands.literal("reclamar").executes(c ->
+                                GuidedMissions.claim(c.getSource().getPlayerOrException()) ? 1 : 0))
+                        .then(Commands.literal("abandonar").executes(c ->
+                                GuidedMissions.abandon(c.getSource().getPlayerOrException()) ? 1 : 0)))
+                .then(Commands.literal("guia").requires(s -> s.hasPermission(2))
+                        .executes(c -> spawnGuide(c.getSource().getPlayerOrException())))
                 .then(upgrade)
                 .then(Commands.literal("xp").requires(s -> s.hasPermission(2))
                         .then(Commands.argument("cantidad", IntegerArgumentType.integer(1, 1_000_000))
@@ -92,6 +116,20 @@ public final class EterniaCommand {
                             com.eternia.legends.player.Destiny.roll(player);
                             return 1;
                         })));
+    }
+
+    private static int spawnGuide(ServerPlayer player) {
+        Villager guide = EntityType.VILLAGER.create(player.serverLevel());
+        if (guide == null) return 0;
+        guide.moveTo(player.getX() + 1, player.getY(), player.getZ(), player.getYRot(), 0);
+        guide.setVillagerData(guide.getVillagerData().setProfession(VillagerProfession.CARTOGRAPHER).setLevel(5));
+        guide.setCustomName(Component.translatable("npc.eternia.wayfarer"));
+        guide.setCustomNameVisible(true);
+        guide.setPersistenceRequired();
+        guide.setNoAi(true);
+        guide.setInvulnerable(true);
+        QuestGiverEvents.markQuestgiver(guide);
+        return player.serverLevel().addFreshEntity(guide) ? 1 : 0;
     }
 
     private static MutableComponent button(Component label, String command) {

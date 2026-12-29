@@ -50,6 +50,8 @@ public class RuinFeature extends Feature<NoneFeatureConfiguration> {
         setBlock(level, chest, Blocks.CHEST.defaultBlockState());
         if (level.getBlockEntity(chest) instanceof RandomizableContainerBlockEntity container) {
             container.setLootTable(new ResourceLocation(Eternia.MODID, "chests/ruin"), r.nextLong());
+            container.getPersistentData().putString("eternia_landmark", "ruin");
+            container.setChanged();
         }
         return true;
     }

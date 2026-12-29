@@ -6,12 +6,13 @@ import com.eternia.legends.race.Branch;
 import com.eternia.legends.race.Evolution;
 import com.eternia.legends.race.Lineage;
 import com.eternia.legends.race.Race;
+import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 
 import java.util.EnumMap;
 
 public class PlayerData {
-    private static final int DATA_VERSION = 2;
+    private static final int DATA_VERSION = 3;
 
     private int level = 1;
     private int xp = 0;
@@ -107,6 +108,27 @@ public class PlayerData {
 
     public int quest;
     public int questProgress;
+    public String guidedMission = "";
+    public int guidedMissionProgress;
+    public int guidedMissionCompleted;
+    public boolean guidedMissionReady;
+    public boolean hasGuidedWaypoint;
+    public int guidedWaypointX;
+    public int guidedWaypointY;
+    public int guidedWaypointZ;
+
+    public BlockPos guidedWaypoint() {
+        return hasGuidedWaypoint ? new BlockPos(guidedWaypointX, guidedWaypointY, guidedWaypointZ) : null;
+    }
+
+    public void setGuidedWaypoint(BlockPos pos) {
+        hasGuidedWaypoint = pos != null;
+        if (pos != null) {
+            guidedWaypointX = pos.getX();
+            guidedWaypointY = pos.getY();
+            guidedWaypointZ = pos.getZ();
+        }
+    }
 
     public Race race() { return race; }
     public Branch branch() { return branch; }
@@ -198,6 +220,16 @@ public class PlayerData {
         tag.putInt("stamina", stamina);
         tag.putInt("quest", quest);
         tag.putInt("quest_progress", questProgress);
+        tag.putString("guided_mission", guidedMission);
+        tag.putInt("guided_mission_progress", guidedMissionProgress);
+        tag.putInt("guided_mission_completed", guidedMissionCompleted);
+        tag.putBoolean("guided_mission_ready", guidedMissionReady);
+        tag.putBoolean("guided_waypoint_set", hasGuidedWaypoint);
+        if (hasGuidedWaypoint) {
+            tag.putInt("guided_waypoint_x", guidedWaypointX);
+            tag.putInt("guided_waypoint_y", guidedWaypointY);
+            tag.putInt("guided_waypoint_z", guidedWaypointZ);
+        }
         tag.putInt("elements", knownElements);
         tag.putString("element", element == null ? "" : element.id());
         tag.putInt("spell", spell);
@@ -224,6 +256,14 @@ public class PlayerData {
         stamina = tag.getInt("stamina");
         quest = tag.getInt("quest");
         questProgress = tag.getInt("quest_progress");
+        guidedMission = tag.getString("guided_mission");
+        guidedMissionProgress = Math.max(0, tag.getInt("guided_mission_progress"));
+        guidedMissionCompleted = tag.getInt("guided_mission_completed");
+        guidedMissionReady = tag.getBoolean("guided_mission_ready");
+        hasGuidedWaypoint = tag.getBoolean("guided_waypoint_set");
+        guidedWaypointX = tag.getInt("guided_waypoint_x");
+        guidedWaypointY = tag.getInt("guided_waypoint_y");
+        guidedWaypointZ = tag.getInt("guided_waypoint_z");
         knownElements = tag.getInt("elements");
         element = Element.byId(tag.getString("element"));
         spell = Math.max(0, Math.min(2, tag.getInt("spell")));

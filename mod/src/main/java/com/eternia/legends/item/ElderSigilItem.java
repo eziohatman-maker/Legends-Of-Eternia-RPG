@@ -2,6 +2,7 @@ package com.eternia.legends.item;
 
 import com.eternia.legends.core.ModRegistry;
 import com.eternia.legends.quest.Quest;
+import com.eternia.legends.quest.GuidedMissions;
 import com.eternia.legends.quest.Quests;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -41,6 +42,7 @@ public class ElderSigilItem extends Item {
             if (context.getPlayer() instanceof ServerPlayer player) {
                 player.displayClientMessage(Component.translatable("message.eternia.elder_awakes"), true);
                 Quests.progress(player, Quest.Type.AWAKEN);
+                GuidedMissions.onShrineActivated(player, clicked);
                 if (!player.getAbilities().instabuild) context.getItemInHand().shrink(1);
             }
         }

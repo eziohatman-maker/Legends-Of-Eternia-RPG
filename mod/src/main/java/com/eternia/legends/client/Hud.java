@@ -5,6 +5,8 @@ import com.eternia.legends.magic.Element;
 import com.eternia.legends.player.PlayerData;
 import com.eternia.legends.player.Progression;
 import com.eternia.legends.quest.Quest;
+import com.eternia.legends.quest.GuidedMission;
+import net.minecraft.core.BlockPos;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
@@ -74,7 +76,7 @@ public final class Hud {
             }
         }
 
-        quest(g, font, data, width);
+        quest(g, font, data, width, player);
         target(g, font, mc, center);
         banners(g, font, data, width, height);
         // Las burbujas de aire y la vida de monturas quedan por encima.
@@ -176,17 +178,59 @@ public final class Hud {
         g.pose().popPose();
     }
 
-    private static void quest(GuiGraphics g, Font font, PlayerData data, int width) {
-        Quest quest = Quest.at(data.quest);
-        if (quest == null) return;
-        Component name = Component.translatable("quest.eternia." + quest.id());
-        Component goal = Component.translatable("quest.eternia." + quest.id() + ".desc")
-                .append(" (" + data.questProgress + "/" + quest.goal + ")");
-        int w = Math.max(font.width(name), font.width(goal)) + 14;
+    private static void quest(GuiGraphics g, Font font, PlayerData data, int width, Player player) {
+        int y = 28;
+        Quest legacy = Quest.at(data.quest);
+        if (legacy != null) {
+            Component name = Component.translatable("quest.eternia." + legacy.id());
+            Component goal = Component.translatable("quest.eternia." + legacy.id() + ".desc")
+                    .append(" (" + data.questProgress + "/" + legacy.goal + ")");
+            int w = Math.max(font.width(name), font.width(goal)) + 14;
+            int x = width - w - 4;
+            Ui.frame(g, x, y, w, 26, 0xFFFFE28A);
+            g.drawString(font, name, x + 7, y + 4, 0xFFFFE28A);
+            g.drawString(font, goal, x + 7, y + 15, 0xFFD8D4E8);
+            y += 30;
+        }
+
+        GuidedMission active = GuidedMission.byId(data.guidedMission);
+        if (active == null) return;
+        Component title = Component.translatable("mission.eternia." + active.id() + ".title");
+        Component description = Component.translatable("mission.eternia." + active.id() + ".description");
+        Component progress = data.guidedMissionReady
+                ? Component.translatable("mission.eternia.hud_ready")
+                : Component.translatable("mission.eternia.progress",
+                        data.guidedMissionProgress, active.goal);
+        BlockPos waypoint = data.guidedWaypoint();
+        Component destination = waypoint == null ? Component.translatable("mission.eternia.no_destination")
+                : Component.translatable("mission.eternia.destination",
+                relativeDirection(player, waypoint), Math.round(Math.sqrt(
+                        Math.pow(waypoint.getX() + 0.5 - player.getX(), 2)
+                                + Math.pow(waypoint.getZ() + 0.5 - player.getZ(), 2))));
+        int w = Math.max(Math.max(font.width(title), font.width(description)),
+                Math.max(font.width(progress), font.width(destination))) + 14;
+        w = Math.min(w, Math.max(150, width - 8));
         int x = width - w - 4;
-        Ui.frame(g, x, 28, w, 26, 0xFFFFE28A);
-        g.drawString(font, name, x + 7, 32, 0xFFFFE28A);
-        g.drawString(font, goal, x + 7, 43, 0xFFD8D4E8);
+        Ui.frame(g, x, y, w, 40, 0xFF9C7CFF);
+        g.drawString(font, title, x + 7, y + 3, 0xFFFFE28A);
+        g.drawString(font, description, x + 7, y + 13, 0xFFD8D4E8);
+        g.drawString(font, progress, x + 7, y + 23, 0xFFFFFFFF);
+        g.drawString(font, destination, x + 7, y + 31, 0xFFBDF3FF);
+    }
+
+    private static String relativeDirection(Player player, BlockPos waypoint) {
+        double dx = waypoint.getX() + 0.5 - player.getX();
+        double dz = waypoint.getZ() + 0.5 - player.getZ();
+        float targetYaw = (float) Math.toDegrees(Math.atan2(-dx, dz));
+        float relative = net.minecraft.util.Mth.wrapDegrees(targetYaw - player.getYRot());
+        if (relative >= -22.5f && relative < 22.5f) return "↑";
+        if (relative >= 22.5f && relative < 67.5f) return "↗";
+        if (relative >= 67.5f && relative < 112.5f) return "→";
+        if (relative >= 112.5f && relative < 157.5f) return "↘";
+        if (relative >= 157.5f || relative < -157.5f) return "↓";
+        if (relative >= -157.5f && relative < -112.5f) return "↙";
+        if (relative >= -112.5f && relative < -67.5f) return "←";
+        return "↖";
     }
 
     /** Ficha del enemigo al que se apunta. */

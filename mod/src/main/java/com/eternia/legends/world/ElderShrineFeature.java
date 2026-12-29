@@ -56,6 +56,8 @@ public class ElderShrineFeature extends Feature<NoneFeatureConfiguration> {
         setBlock(level, chest, Blocks.CHEST.defaultBlockState());
         if (level.getBlockEntity(chest) instanceof RandomizableContainerBlockEntity container) {
             container.setLootTable(new ResourceLocation(Eternia.MODID, "chests/elder_shrine"), random.nextLong());
+            container.getPersistentData().putString("eternia_landmark", "elder_shrine");
+            container.setChanged();
         }
         return true;
     }

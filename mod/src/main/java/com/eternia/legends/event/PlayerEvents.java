@@ -7,6 +7,7 @@ import com.eternia.legends.core.ModRegistry;
 import com.eternia.legends.magic.Element;
 import com.eternia.legends.player.Destiny;
 import com.eternia.legends.quest.Quest;
+import com.eternia.legends.quest.GuidedMissions;
 import com.eternia.legends.quest.Quests;
 import com.eternia.legends.world.RegionIdentity;
 import net.minecraft.world.entity.monster.Enemy;
@@ -106,6 +107,7 @@ public final class PlayerEvents {
                 if (victim.getType() == ModRegistry.GOLEM.get()) Quests.progress(player, Quest.Type.GOLEM);
                 if (victim.getType() == ModRegistry.ELDER_GOLEM.get()) Quests.progress(player, Quest.Type.WARDEN);
             });
+            GuidedMissions.onKill(player, victim);
         }
     }
 
@@ -119,6 +121,7 @@ public final class PlayerEvents {
         if (event.player instanceof ServerPlayer player && player.isAlive() && player.tickCount % 20 == 0) {
             player.getCapability(PlayerDataProvider.CAPABILITY).ifPresent(data -> {
                 RegionIdentity.update(player, data);
+                GuidedMissions.tick(player, data);
                 boolean changed = data.tickCooldown();
                 if (data.regenMana() || changed) Network.sync(player, data);
             });
