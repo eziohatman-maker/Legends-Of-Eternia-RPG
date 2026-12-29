@@ -44,6 +44,21 @@ public class RuinFeature extends Feature<NoneFeatureConfiguration> {
                 setBlock(level, base.offset(x, height + 1, z), Blocks.SOUL_LANTERN.defaultBlockState());
             }
         }
+        int missingArchStone = r.nextInt(5) - 2;
+        for (int x = -2; x <= 2; x++) {
+            if (Math.abs(x) == 2) {
+                for (int y = 1; y <= 3 + r.nextInt(2); y++) {
+                    setBlock(level, base.offset(x, y, -4),
+                            y == 1 || r.nextBoolean() ? Blocks.CRACKED_STONE_BRICKS.defaultBlockState()
+                                    : Blocks.MOSSY_STONE_BRICKS.defaultBlockState());
+                }
+            }
+            if (x != missingArchStone) {
+                setBlock(level, base.offset(x, 4, -4),
+                        r.nextInt(3) == 0 ? Blocks.MOSSY_STONE_BRICKS.defaultBlockState()
+                                : Blocks.STONE_BRICKS.defaultBlockState());
+            }
+        }
         setBlock(level, base.above(), Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
         setBlock(level, base.above(2), ModRegistry.CRYSTAL_BLOCK.get().defaultBlockState());
         BlockPos chest = base.offset(0, 1, 2);

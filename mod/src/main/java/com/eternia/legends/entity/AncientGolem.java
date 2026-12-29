@@ -10,6 +10,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.BossEvent;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -26,6 +27,8 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.nbt.CompoundTag;
@@ -42,6 +45,8 @@ public class AncientGolem extends Monster implements GeoEntity, VariantCreature 
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
     private final ServerBossEvent bar;
     private int slamTimer = 100;
+    private int slamWindup;
+    private int slamWindupTotal;
 
     public AncientGolem(EntityType<? extends AncientGolem> type, Level level) {
         super(type, level);
@@ -120,20 +125,51 @@ public class AncientGolem extends Monster implements GeoEntity, VariantCreature 
         if (enraged && tickCount % 4 == 0) {
             level.sendParticles(ParticleTypes.FLAME, getX(), getY() + 2, getZ(), 4, 0.6, 0.8, 0.6, 0.01);
         }
-        if (getTarget() == null || --slamTimer > 0) return;
-        slamTimer = enraged ? 80 : 160;
-        triggerAnim("attack", "attack");
-        for (int i = 0; i < 48; i++) {
-            double a = i * Math.PI / 24;
-            for (int r = 2; r <= 6; r += 2) {
-                level.sendParticles(ParticleTypes.CLOUD, getX() + Math.cos(a) * r, getY() + 0.2,
-                        getZ() + Math.sin(a) * r, 1, 0, 0, 0, 0);
-            }
+        if (getTarget() == null) {
+            slamWindup = 0;
+            return;
         }
-        for (Player player : level.getEntitiesOfClass(Player.class, getBoundingBox().inflate(6, 2, 6))) {
-            if (player.hurt(damageSources().mobAttack(this), enraged ? 10f : 6f)) {
-                player.push(0, 0.8, 0);
-                player.hurtMarked = true;
+        if (slamWindup > 0) {
+            slamWindup--;
+            if (tickCount % 5 == 0) {
+                double radius = 2.0 + (1.0 - (double) slamWindup / slamWindupTotal) * 4.0;
+                for (int i = 0; i < 16; i++) {
+                    double angle = i * Math.PI / 8.0;
+                    level.sendParticles(ParticleTypes.ELECTRIC_SPARK,
+                            getX() + Math.cos(angle) * radius, getY() + 0.15,
+                            getZ() + Math.sin(angle) * radius, 1, 0, 0.08, 0, 0);
+                }
+            }
+            if (slamWindup == 0) releaseSlam(level, enraged);
+            return;
+        }
+        if (--slamTimer <= 0) {
+            slamTimer = enraged ? 105 : 180;
+            slamWindupTotal = enraged ? 15 : 30;
+            slamWindup = slamWindupTotal;
+            triggerAnim("attack", "attack");
+            level.playSound(null, blockPosition(), SoundEvents.IRON_GOLEM_ATTACK,
+                    SoundSource.HOSTILE, 0.8f, 0.45f);
+        }
+    }
+
+    private void releaseSlam(ServerLevel level, boolean enraged) {
+        double radius = enraged ? 7.0 : 6.0;
+        float damage = enraged ? 10.0f : 6.0f;
+        level.sendParticles(ParticleTypes.EXPLOSION, getX(), getY() + 0.2, getZ(), 1, 0, 0, 0, 0);
+        level.sendParticles(ParticleTypes.CLOUD, getX(), getY() + 0.2, getZ(),
+                28, radius / 2.0, 0.12, radius / 2.0, 0.02);
+        level.playSound(null, blockPosition(), SoundEvents.GENERIC_EXPLODE,
+                SoundSource.HOSTILE, 0.65f, 0.55f);
+        for (LivingEntity victim : level.getEntitiesOfClass(LivingEntity.class,
+                getBoundingBox().inflate(radius, 2, radius), entity -> entity != this && entity.isAlive())) {
+            if (victim.distanceToSqr(this) > radius * radius) continue;
+            if (victim.hurt(damageSources().mobAttack(this), damage)) {
+                double dx = victim.getX() - getX();
+                double dz = victim.getZ() - getZ();
+                double distance = Math.max(0.1, Math.sqrt(dx * dx + dz * dz));
+                victim.push(dx / distance * 0.9, 0.55, dz / distance * 0.9);
+                victim.hurtMarked = true;
             }
         }
     }

@@ -50,9 +50,15 @@ public class ElderShrineFeature extends Feature<NoneFeatureConfiguration> {
             }
         }
 
+        for (BlockPos pylon : new BlockPos[]{
+                base.offset(4, 0, 0), base.offset(-4, 0, 0),
+                base.offset(0, 0, 4), base.offset(0, 0, -4)}) {
+            setBlock(level, pylon.above(), Blocks.POLISHED_DEEPSLATE.defaultBlockState());
+            setBlock(level, pylon.above(2), ModRegistry.CRYSTAL_BLOCK.get().defaultBlockState());
+        }
         setBlock(level, base.above(), Blocks.CHISELED_DEEPSLATE.defaultBlockState());
         setBlock(level, base.above(2), ModRegistry.CRYSTAL_BLOCK.get().defaultBlockState());
-        BlockPos chest = base.offset(0, 1, 4);
+        BlockPos chest = base.offset(0, 1, 5);
         setBlock(level, chest, Blocks.CHEST.defaultBlockState());
         if (level.getBlockEntity(chest) instanceof RandomizableContainerBlockEntity container) {
             container.setLootTable(new ResourceLocation(Eternia.MODID, "chests/elder_shrine"), random.nextLong());
