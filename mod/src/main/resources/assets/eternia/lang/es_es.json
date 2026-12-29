@@ -297,5 +297,8 @@
  "mission.eternia.stormpeaks_survival.title": "Prueba de las Cumbres",
  "mission.eternia.stormpeaks_survival.description": "Resiste el frío de las Cumbres hasta llegar a 60. Repetible.",
  "mission.eternia.forgotten_archive.title": "Ecos bajo las Cumbres",
- "mission.eternia.forgotten_archive.description": "Encuentra el archivo oculto tras un muro agrietado en una ruina de las Cumbres. Única."
+ "mission.eternia.forgotten_archive.description": "Encuentra el archivo oculto tras un muro agrietado en una ruina de las Cumbres. Única.",
+ "item.eternia.runebinder_staff": "Báculo Vincularrunas",
+ "item.eternia.runebinder_staff.tooltip": "Rayo arcano dirigido: 5 de daño, cuesta 8 de maná y tiene 3 s de recarga. Requiere línea de visión.",
+ "message.eternia.staff_no_target": "Apunta a un objetivo vivo a 18 bloques o menos."
 }

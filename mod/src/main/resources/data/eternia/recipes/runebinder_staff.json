@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["  A"," C ","S  "],"key":{"A":{"item":"eternia:arcane_essence"},"C":{"item":"eternia:crystal_shard"},"S":{"item":"minecraft:stick"}},"result":{"item":"eternia:runebinder_staff"}}

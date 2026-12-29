@@ -18,6 +18,7 @@ import com.eternia.legends.item.FrostboundArmorMaterial;
 import com.eternia.legends.item.FrostboundMantleItem;
 import com.eternia.legends.item.GrimoireItem;
 import com.eternia.legends.item.OasisFlaskItem;
+import com.eternia.legends.item.RunebinderStaffItem;
 import com.eternia.legends.item.TomeItem;
 import com.eternia.legends.item.TempestBowItem;
 import com.eternia.legends.item.StormglassRingItem;
@@ -186,6 +187,8 @@ public final class ModRegistry {
             () -> new StormglassRingItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
     public static final RegistryObject<Item> THERMAL_DRAUGHT = ITEMS.register("thermal_draught",
             () -> new ThermalDraughtItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16)));
+    public static final RegistryObject<Item> RUNEBINDER_STAFF = ITEMS.register("runebinder_staff",
+            () -> new RunebinderStaffItem(new Item.Properties().rarity(Rarity.RARE)));
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main",
             () -> CreativeModeTab.builder()

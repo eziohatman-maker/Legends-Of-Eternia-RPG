@@ -297,5 +297,8 @@
  "mission.eternia.stormpeaks_survival.title": "Trial of the Peaks",
  "mission.eternia.stormpeaks_survival.description": "Endure the Stormpeaks until cold exposure reaches 60. Repeatable.",
  "mission.eternia.forgotten_archive.title": "Echoes Beneath the Peaks",
- "mission.eternia.forgotten_archive.description": "Find the concealed archive behind a cracked wall in a Stormpeaks ruin. One-time."
+ "mission.eternia.forgotten_archive.description": "Find the concealed archive behind a cracked wall in a Stormpeaks ruin. One-time.",
+ "item.eternia.runebinder_staff": "Runebinder Staff",
+ "item.eternia.runebinder_staff.tooltip": "Aimed arcane bolt: 5 damage, costs 8 mana, 3-second cooldown. Requires line of sight.",
+ "message.eternia.staff_no_target": "Aim at a living target within 18 blocks."
 }
