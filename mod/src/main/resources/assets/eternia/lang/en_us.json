@@ -280,5 +280,7 @@
  "hud.eternia.heat": "Heat %s%%",
  "message.eternia.heat_overload": "The Ember Wastes heat overwhelms you. Find shade or drink an Oasis Flask.",
  "item.eternia.nightfang_dagger": "Nightfang Dagger",
- "item.eternia.nightfang_dagger.tooltip": "Quick strikes hinder a target. Right-click for an evasive lunge; 5-second cooldown."
+ "item.eternia.nightfang_dagger.tooltip": "Quick strikes hinder a target. Right-click for an evasive lunge; 5-second cooldown.",
+ "item.eternia.tempest_bow": "Tempest Bow",
+ "item.eternia.tempest_bow.tooltip": "Arrows briefly slow their living target."
 }

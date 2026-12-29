@@ -17,6 +17,7 @@ import com.eternia.legends.item.EmberwalkerArmorMaterial;
 import com.eternia.legends.item.GrimoireItem;
 import com.eternia.legends.item.OasisFlaskItem;
 import com.eternia.legends.item.TomeItem;
+import com.eternia.legends.item.TempestBowItem;
 import com.eternia.legends.item.WayfinderAmuletItem;
 import com.eternia.legends.world.RuinFeature;
 import com.eternia.legends.world.ElderShrineFeature;
@@ -172,6 +173,8 @@ public final class ModRegistry {
                     new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> NIGHTFANG_DAGGER = ITEMS.register("nightfang_dagger",
             () -> new NightfangDaggerItem(new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> TEMPEST_BOW = ITEMS.register("tempest_bow",
+            () -> new TempestBowItem(new Item.Properties().rarity(Rarity.RARE)));
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main",
             () -> CreativeModeTab.builder()

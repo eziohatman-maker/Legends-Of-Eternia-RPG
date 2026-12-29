@@ -280,5 +280,7 @@
  "hud.eternia.heat": "Calor %s%%",
  "message.eternia.heat_overload": "El calor de los Yermos Ígneos te supera. Buscá sombra o tomá un frasco del oasis.",
  "item.eternia.nightfang_dagger": "Daga Colmillo Nocturno",
- "item.eternia.nightfang_dagger.tooltip": "Los golpes rápidos ralentizan al objetivo. Clic derecho para una embestida evasiva; recarga de 5 segundos."
+ "item.eternia.nightfang_dagger.tooltip": "Los golpes rápidos ralentizan al objetivo. Clic derecho para una embestida evasiva; recarga de 5 segundos.",
+ "item.eternia.tempest_bow": "Arco de la Tempestad",
+ "item.eternia.tempest_bow.tooltip": "Las flechas ralentizan brevemente a cualquier criatura viva que alcancen."
 }
