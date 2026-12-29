@@ -99,10 +99,20 @@ public class Wisp extends PathfinderMob implements GeoEntity, VariantCreature {
     public void aiStep() {
         super.aiStep();
         if (level().isClientSide()) {
-            if (tickCount % 3 == 0) level().addParticle(ParticleTypes.END_ROD, getX(), getY() + 0.3, getZ(), 0, -0.01, 0);
+            if (tickCount % 6 == 0) {
+                level().addParticle(getEterniaAspect().particles(), getX(), getY() + 0.3, getZ(),
+                        0, -0.01, 0);
+            }
         } else if (tickCount % 60 == 0) {
             for (Player p : level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(3))) {
-                p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0));
+                switch (getEterniaAspect()) {
+                    case EMBER -> p.addEffect(new MobEffectInstance(MobEffects.FIRE_RESISTANCE, 100, 0, true, false, true));
+                    case FROST -> p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 80, 0, true, false, true));
+                    case STORM -> p.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 80, 0, true, false, true));
+                    case RARE -> p.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 80, 0, true, false, true));
+                    case ANCESTRAL -> p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 1, true, false, true));
+                    case COMMON -> p.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0, true, false, true));
+                }
             }
         }
     }

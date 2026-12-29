@@ -1,6 +1,9 @@
 package com.eternia.legends.entity;
 
 import com.eternia.legends.core.ModRegistry;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.AgeableMob;
@@ -97,6 +100,36 @@ public class MoonStag extends Animal implements GeoEntity, VariantCreature {
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.9));
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 10f));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
+    }
+
+    @Override
+    public void aiStep() {
+        super.aiStep();
+        if (level().isClientSide()) {
+            if (tickCount % 10 == 0) {
+                level().addParticle(getEterniaAspect().particles(), getX(),
+                        getY() + getBbHeight() * 0.8, getZ(), 0, 0.025, 0);
+            }
+            return;
+        }
+        if (tickCount % 100 != 0) return;
+        for (Player player : level().getEntitiesOfClass(Player.class, getBoundingBox().inflate(5))) {
+            switch (getEterniaAspect()) {
+                case EMBER -> player.addEffect(new MobEffectInstance(
+                        MobEffects.FIRE_RESISTANCE, 100, 0, true, false, true));
+                case FROST -> player.addEffect(new MobEffectInstance(
+                        MobEffects.DAMAGE_RESISTANCE, 80, 0, true, false, true));
+                case STORM -> player.addEffect(new MobEffectInstance(
+                        MobEffects.MOVEMENT_SPEED, 80, 0, true, false, true));
+                case RARE -> player.addEffect(new MobEffectInstance(
+                        MobEffects.REGENERATION, 80, 0, true, false, true));
+                case ANCESTRAL -> {
+                    player.addEffect(new MobEffectInstance(MobEffects.ABSORPTION, 100, 0, true, false, true));
+                    player.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 80, 0, true, false, true));
+                }
+                case COMMON -> {}
+            }
+        }
     }
 
     @Override

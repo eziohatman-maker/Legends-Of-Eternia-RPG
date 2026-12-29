@@ -61,6 +61,18 @@ public final class EntityGameplayEvents {
         event.getDrops().add(new ItemEntity(event.getEntity().level(),
                 event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(),
                 new ItemStack(ModRegistry.ARCANE_ESSENCE.get(), count)));
+        switch (aspect) {
+            case FROST -> event.getDrops().add(new ItemEntity(event.getEntity().level(),
+                    event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(),
+                    new ItemStack(ModRegistry.MOONWEAVE_FIBER.get())));
+            case STORM -> event.getDrops().add(new ItemEntity(event.getEntity().level(),
+                    event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(),
+                    new ItemStack(ModRegistry.CRYSTAL_SHARD.get(), 2)));
+            case RARE -> event.getDrops().add(new ItemEntity(event.getEntity().level(),
+                    event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(),
+                    new ItemStack(ModRegistry.ETERNAL_CRYSTAL.get())));
+            default -> { }
+        }
         if (aspect == CreatureAspect.ANCESTRAL && !(event.getEntity() instanceof ElderGolem)) {
             event.getDrops().add(new ItemEntity(event.getEntity().level(),
                     event.getEntity().getX(), event.getEntity().getY(), event.getEntity().getZ(),
