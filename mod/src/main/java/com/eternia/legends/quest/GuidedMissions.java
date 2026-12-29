@@ -122,7 +122,9 @@ public final class GuidedMissions {
             data.guidedMissionProgress = progress;
             Network.sync(player, data);
         }
-        if (held < mission.goal) return;
+        if (held < mission.goal
+                || !com.eternia.legends.world.RegionIdentity.at(player.level(), player.blockPosition())
+                .equals("stormpeaks")) return;
         removeItems(player, ModRegistry.CRYSTAL_SHARD.get(), mission.goal);
         complete(player, data, mission);
     }
@@ -172,7 +174,9 @@ public final class GuidedMissions {
         GuidedMission mission = GuidedMission.byId(data.guidedMission);
         if (mission == null || data.guidedMissionReady) return;
         if (mission.objective == GuidedMission.Objective.HUNT_STALKERS
-                && victim.getType() == ModRegistry.STALKER.get()) {
+                && victim.getType() == ModRegistry.STALKER.get()
+                && com.eternia.legends.world.RegionIdentity.at(victim.level(), victim.blockPosition())
+                .equals("stormpeaks")) {
             increment(player, data, mission);
         } else if (mission.objective == GuidedMission.Objective.DEFEAT_SENTINEL
                 && victim.getType() == ModRegistry.ELDER_GOLEM.get()) {
