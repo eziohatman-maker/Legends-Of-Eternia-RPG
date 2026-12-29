@@ -151,7 +151,7 @@ public final class ModRegistry {
     public static final RegistryObject<Item> ARCANE_ESSENCE = ITEMS.register("arcane_essence",
             () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> ASTRAL_RELIC = ITEMS.register("astral_relic",
-            () -> new AstralRelicItem(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
+            () -> new AstralRelicItem(new Item.Properties().rarity(Rarity.EPIC)));
     public static final RegistryObject<Item> ELDER_SIGIL = ITEMS.register("elder_sigil",
             () -> new ElderSigilItem(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
     public static final RegistryObject<Item> ASTRAL_GLAIVE = ITEMS.register("astral_glaive",
