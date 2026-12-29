@@ -282,5 +282,18 @@
  "item.eternia.nightfang_dagger": "Daga Colmillo Nocturno",
  "item.eternia.nightfang_dagger.tooltip": "Los golpes rápidos ralentizan al objetivo. Clic derecho para una embestida evasiva; recarga de 5 segundos.",
  "item.eternia.tempest_bow": "Arco de la Tempestad",
- "item.eternia.tempest_bow.tooltip": "Las flechas ralentizan brevemente a cualquier criatura viva que alcancen."
+ "item.eternia.tempest_bow.tooltip": "Las flechas ralentizan brevemente a cualquier criatura viva que alcancen.",
+ "item.eternia.frostbound_mantle": "Manto Escarchado",
+ "item.eternia.frostbound_mantle.tooltip": "Armadura de pecho que reduce el frío en las Cumbres de la Tormenta.",
+ "item.eternia.region_stormpeaks": "Equipo de expedición para las Cumbres.",
+ "item.eternia.stormglass_ring": "Anillo de Vidriatormenta",
+ "item.eternia.stormglass_ring.tooltip": "Evita el frío mientras lo llevás en la mano secundaria.",
+ "item.eternia.thermal_draught": "Brebaje Térmico",
+ "item.eternia.thermal_draught.tooltip": "Tomalo para reducir el frío acumulado en 70.",
+ "item.eternia.equip_offhand": "Llevalo en la mano secundaria.",
+ "hud.eternia.cold": "Frío %s%%",
+ "message.eternia.cold_overload": "El frío de las Cumbres te supera. Buscá refugio o tomá un Brebaje Térmico.",
+ "message.eternia.thermal_draught": "El calor vuelve a tus manos.",
+ "mission.eternia.stormpeaks_survival.title": "Prueba de las Cumbres",
+ "mission.eternia.stormpeaks_survival.description": "Resistí el frío de las Cumbres hasta llegar a 60. Repetible."
 }

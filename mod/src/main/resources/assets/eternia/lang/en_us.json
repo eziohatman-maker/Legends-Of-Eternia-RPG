@@ -282,5 +282,18 @@
  "item.eternia.nightfang_dagger": "Nightfang Dagger",
  "item.eternia.nightfang_dagger.tooltip": "Quick strikes hinder a target. Right-click for an evasive lunge; 5-second cooldown.",
  "item.eternia.tempest_bow": "Tempest Bow",
- "item.eternia.tempest_bow.tooltip": "Arrows briefly slow their living target."
+ "item.eternia.tempest_bow.tooltip": "Arrows briefly slow their living target.",
+ "item.eternia.frostbound_mantle": "Frostbound Mantle",
+ "item.eternia.frostbound_mantle.tooltip": "Chest armor that slows cold exposure in the Stormpeaks.",
+ "item.eternia.region_stormpeaks": "Stormpeaks expedition gear.",
+ "item.eternia.stormglass_ring": "Stormglass Ring",
+ "item.eternia.stormglass_ring.tooltip": "Prevents cold exposure while worn in the offhand.",
+ "item.eternia.thermal_draught": "Thermal Draught",
+ "item.eternia.thermal_draught.tooltip": "Drink to reduce cold exposure by 70.",
+ "item.eternia.equip_offhand": "Hold in offhand.",
+ "hud.eternia.cold": "Cold %s%%",
+ "message.eternia.cold_overload": "The Stormpeaks cold overwhelms you. Find shelter or drink a Thermal Draught.",
+ "message.eternia.thermal_draught": "Warmth returns to your hands.",
+ "mission.eternia.stormpeaks_survival.title": "Trial of the Peaks",
+ "mission.eternia.stormpeaks_survival.description": "Endure the Stormpeaks until cold exposure reaches 60. Repeatable."
 }

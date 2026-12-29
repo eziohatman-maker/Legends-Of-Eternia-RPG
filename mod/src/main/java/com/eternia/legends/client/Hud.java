@@ -226,6 +226,15 @@ public final class Hud {
             Ui.frame(g, x, y, w, 15, 0xFFEA783E);
             g.drawString(font, heat, x + 6, y + 3, 0xFFFFD9A0);
             Ui.bar(g, x + 6, y + 11, w - 12, 2, data.heatExposure() / 100f, 0xFFEF7538);
+            y += 18;
+        }
+        if (data.coldExposure() > 0) {
+            Component cold = Component.translatable("hud.eternia.cold", data.coldExposure());
+            int w = Math.max(90, font.width(cold) + 14);
+            int x = width - w - 4;
+            Ui.frame(g, x, y, w, 15, 0xFF51BFEA);
+            g.drawString(font, cold, x + 6, y + 3, 0xFFC8F3FF);
+            Ui.bar(g, x + 6, y + 11, w - 12, 2, data.coldExposure() / 100f, 0xFF51BFEA);
         }
     }
 

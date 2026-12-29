@@ -56,9 +56,14 @@ public final class GuidedMissions {
 
         GuidedMission main = nextMain(data);
         if (main != null) offer(player, data, main);
-        GuidedMission bounty = GuidedMission.STALKER_BOUNTY;
-        if (data.level() >= bounty.requiredLevel) offer(player, data, bounty);
-        if (main == null && data.level() < bounty.requiredLevel) {
+        boolean hasRepeatable = false;
+        for (GuidedMission mission : GuidedMission.values()) {
+            if (mission.repeatable && data.level() >= mission.requiredLevel) {
+                offer(player, data, mission);
+                hasRepeatable = true;
+            }
+        }
+        if (main == null && !hasRepeatable) {
             player.sendSystemMessage(Component.translatable("mission.eternia.all_done"));
         }
     }
@@ -108,6 +113,9 @@ public final class GuidedMissions {
             }
             case COLLECT_SHARDS -> collectShards(player, data, mission);
             case FIND_RUIN -> findLandmark(player, data, mission, "ruin");
+            case SURVIVE_COLD -> {
+                if (data.coldExposure() >= 60) complete(player, data, mission);
+            }
             case AWAKEN_SHRINE, DEFEAT_SENTINEL, HUNT_STALKERS -> { }
         }
     }
@@ -255,6 +263,7 @@ public final class GuidedMissions {
             case "arcane_tome" -> ModRegistry.TOME.get();
             case "astral_glaive" -> ModRegistry.ASTRAL_GLAIVE.get();
             case "crystal_shard" -> ModRegistry.CRYSTAL_SHARD.get();
+            case "stormglass_ring" -> ModRegistry.STORMGLASS_RING.get();
             default -> throw new IllegalStateException("Unknown guided mission reward " + mission.rewardItem);
         };
         return new ItemStack(item, mission.rewardCount);
@@ -283,7 +292,7 @@ public final class GuidedMissions {
     private static String regionFor(GuidedMission mission) {
         return switch (mission.objective) {
             case ENTER_REGION -> mission.target;
-            case COLLECT_SHARDS, HUNT_STALKERS -> "stormpeaks";
+            case COLLECT_SHARDS, HUNT_STALKERS, SURVIVE_COLD -> "stormpeaks";
             case FIND_RUIN, AWAKEN_SHRINE, DEFEAT_SENTINEL -> "elder_shrine_regions";
         };
     }

@@ -14,10 +14,14 @@ import com.eternia.legends.item.DestinyOrbItem;
 import com.eternia.legends.item.EternalCrystalItem;
 import com.eternia.legends.item.ElderSigilItem;
 import com.eternia.legends.item.EmberwalkerArmorMaterial;
+import com.eternia.legends.item.FrostboundArmorMaterial;
+import com.eternia.legends.item.FrostboundMantleItem;
 import com.eternia.legends.item.GrimoireItem;
 import com.eternia.legends.item.OasisFlaskItem;
 import com.eternia.legends.item.TomeItem;
 import com.eternia.legends.item.TempestBowItem;
+import com.eternia.legends.item.StormglassRingItem;
+import com.eternia.legends.item.ThermalDraughtItem;
 import com.eternia.legends.item.WayfinderAmuletItem;
 import com.eternia.legends.world.RuinFeature;
 import com.eternia.legends.world.ElderShrineFeature;
@@ -175,6 +179,13 @@ public final class ModRegistry {
             () -> new NightfangDaggerItem(new Item.Properties().rarity(Rarity.RARE)));
     public static final RegistryObject<Item> TEMPEST_BOW = ITEMS.register("tempest_bow",
             () -> new TempestBowItem(new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> FROSTBOUND_MANTLE = ITEMS.register("frostbound_mantle",
+            () -> new FrostboundMantleItem(FrostboundArmorMaterial.INSTANCE, ArmorItem.Type.CHESTPLATE,
+                    new Item.Properties().rarity(Rarity.RARE)));
+    public static final RegistryObject<Item> STORMGLASS_RING = ITEMS.register("stormglass_ring",
+            () -> new StormglassRingItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+    public static final RegistryObject<Item> THERMAL_DRAUGHT = ITEMS.register("thermal_draught",
+            () -> new ThermalDraughtItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16)));
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main",
             () -> CreativeModeTab.builder()
