@@ -4,6 +4,8 @@ import com.eternia.legends.core.ModRegistry;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -37,6 +39,9 @@ public class Dragonling extends Monster implements GeoEntity, VariantCreature {
     private static final EntityDataAccessor<Byte> ASPECT =
             SynchedEntityData.defineId(Dragonling.class, EntityDataSerializers.BYTE);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    private int breathWindup;
+    private int breathTicks;
+    private int breathCooldown;
 
     public Dragonling(EntityType<? extends Dragonling> type, Level level) {
         super(type, level);
@@ -101,22 +106,55 @@ public class Dragonling extends Monster implements GeoEntity, VariantCreature {
     public void aiStep() {
         super.aiStep();
         LivingEntity target = getTarget();
-        if (level().isClientSide() || !isAlive() || target == null) return;
-        int phase = tickCount % 100;
-        if (phase >= 20 || distanceTo(target) > 10 || !hasLineOfSight(target)) return;
-        if (phase == 0) triggerAnim("attack", "attack");
+        if (level().isClientSide() || !isAlive()) return;
+        if (breathCooldown > 0) breathCooldown--;
+        if (target == null || !target.isAlive() || distanceTo(target) > 10 || !hasLineOfSight(target)) {
+            breathWindup = 0;
+            if (breathTicks > 0) {
+                breathTicks = 0;
+                breathCooldown = Math.max(breathCooldown, 60);
+            }
+            return;
+        }
         ServerLevel level = (ServerLevel) level();
-        Vec3 mouth = getEyePosition();
-        Vec3 dir = target.getEyePosition().subtract(mouth).normalize();
-        for (int i = 0; i < 6; i++) {
-            Vec3 d = dir.add((random.nextDouble() - .5) * .3, (random.nextDouble() - .5) * .2,
-                    (random.nextDouble() - .5) * .3);
-            level.sendParticles(ParticleTypes.FLAME, mouth.x, mouth.y, mouth.z, 0, d.x, d.y, d.z, 0.5);
+        if (breathWindup > 0) {
+            breathWindup--;
+            if (breathWindup % 4 == 0) {
+                for (int i = 0; i < 6; i++) {
+                    double angle = i * Math.PI / 3.0;
+                    level.sendParticles(ParticleTypes.FLAME, target.getX() + Math.cos(angle) * 0.8,
+                            target.getY() + 0.1, target.getZ() + Math.sin(angle) * 0.8,
+                            1, 0, 0.025, 0, 0);
+                }
+            }
+            if (breathWindup == 0) breathTicks = 24;
+            return;
         }
-        if (phase % 8 == 4) {
-            target.hurt(damageSources().mobAttack(this), 3f);
-            target.setSecondsOnFire(3);
+        if (breathTicks > 0) {
+            Vec3 mouth = getEyePosition();
+            Vec3 dir = target.getEyePosition().subtract(mouth).normalize();
+            if (breathTicks % 4 == 0) {
+                for (int i = 0; i < 3; i++) {
+                    Vec3 d = dir.add((random.nextDouble() - .5) * .2, (random.nextDouble() - .5) * .12,
+                            (random.nextDouble() - .5) * .2);
+                    level.sendParticles(ParticleTypes.FLAME, mouth.x, mouth.y, mouth.z, 0,
+                            d.x, d.y, d.z, 0.45);
+                }
+            }
+            if (breathTicks % 8 == 0) {
+                target.hurt(damageSources().mobAttack(this), 3f);
+                target.setSecondsOnFire(3);
+            }
+            breathTicks--;
+            if (breathTicks == 0) breathCooldown = 80;
+            return;
         }
+        if (breathCooldown > 0) return;
+
+        breathWindup = 20;
+        triggerAnim("attack", "attack");
+        level.playSound(null, blockPosition(), SoundEvents.FIRECHARGE_USE,
+                SoundSource.HOSTILE, 0.7f, 0.8f);
     }
 
     @Override

@@ -1,7 +1,11 @@
 package com.eternia.legends.entity;
 
 import com.eternia.legends.core.ModRegistry;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -23,6 +27,7 @@ import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.ServerLevelAccessor;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.nbt.CompoundTag;
 import org.jetbrains.annotations.Nullable;
 import software.bernie.geckolib.animatable.GeoEntity;
@@ -35,6 +40,8 @@ public class CrystalStalker extends Monster implements GeoEntity, VariantCreatur
     private static final EntityDataAccessor<Byte> ASPECT =
             SynchedEntityData.defineId(CrystalStalker.class, EntityDataSerializers.BYTE);
     private final AnimatableInstanceCache cache = GeckoLibUtil.createInstanceCache(this);
+    private int pounceWindup;
+    private int pounceCooldown;
 
     @Override
     public void registerControllers(AnimatableManager.ControllerRegistrar controllers) {
@@ -95,12 +102,60 @@ public class CrystalStalker extends Monster implements GeoEntity, VariantCreatur
     @Override
     protected void registerGoals() {
         goalSelector.addGoal(0, new FloatGoal(this));
-        goalSelector.addGoal(2, new LeapAtTargetGoal(this, 0.4f));
         goalSelector.addGoal(3, new MeleeAttackGoal(this, 1.2, false));
         goalSelector.addGoal(6, new WaterAvoidingRandomStrollGoal(this, 0.8));
         goalSelector.addGoal(7, new LookAtPlayerGoal(this, Player.class, 8f));
         targetSelector.addGoal(1, new HurtByTargetGoal(this));
         targetSelector.addGoal(2, new NearestAttackableTargetGoal<>(this, Player.class, true));
+    }
+
+    @Override
+    protected void customServerAiStep() {
+        super.customServerAiStep();
+        ServerLevel level = (ServerLevel) level();
+        var target = getTarget();
+        if (target == null || !target.isAlive()) {
+            pounceWindup = 0;
+            return;
+        }
+
+        if (pounceWindup > 0) {
+            getNavigation().stop();
+            pounceWindup--;
+            if (pounceWindup == 0) {
+                if (onGround() && distanceToSqr(target) <= 100 && hasLineOfSight(target)) {
+                    Vec3 direction = target.position().subtract(position()).normalize();
+                    setDeltaMovement(direction.x * 1.12, 0.46, direction.z * 1.12);
+                    hasImpulse = true;
+                }
+                pounceCooldown = 100;
+            } else if (pounceWindup % 4 == 0) {
+                sendPounceTelegraph(level);
+            }
+            return;
+        }
+        if (pounceCooldown > 0) {
+            pounceCooldown--;
+            return;
+        }
+
+        double distance = distanceToSqr(target);
+        if (onGround() && distance > 12.25 && distance < 64 && hasLineOfSight(target)) {
+            pounceWindup = 12;
+            getNavigation().stop();
+            triggerAnim("attack", "attack");
+            level.playSound(null, blockPosition(), SoundEvents.AMETHYST_BLOCK_CHIME,
+                    SoundSource.HOSTILE, 0.8f, 0.65f);
+            sendPounceTelegraph(level);
+        }
+    }
+
+    private void sendPounceTelegraph(ServerLevel level) {
+        for (int i = 0; i < 8; i++) {
+            double angle = i * Math.PI / 4.0;
+            level.sendParticles(ParticleTypes.END_ROD, getX() + Math.cos(angle) * 1.1,
+                    getY() + 0.12, getZ() + Math.sin(angle) * 1.1, 1, 0, 0.03, 0, 0);
+        }
     }
 
     @Override
