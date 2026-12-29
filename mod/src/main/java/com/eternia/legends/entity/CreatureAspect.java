@@ -58,7 +58,7 @@ public enum CreatureAspect {
         if (mob.getRandom().nextInt(128) == 0) return ANCESTRAL;
         if (mob.getRandom().nextInt(16) == 0) return RARE;
         Biome biome = mob.level().getBiome(mob.blockPosition()).value();
-        if (mob.level().getBiome(mob.blockPosition()).is(BiomeTags.IS_SNOWY)) return FROST;
+        if (biome.getPrecipitationAt(mob.blockPosition()) == Biome.Precipitation.SNOW) return FROST;
         if (biome.getBaseTemperature() >= 1.2f) return EMBER;
         if (mob.level().getBiome(mob.blockPosition()).is(BiomeTags.IS_MOUNTAIN)) return STORM;
         return mob.getRandom().nextInt(24) == 0
