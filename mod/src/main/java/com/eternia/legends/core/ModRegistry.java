@@ -7,6 +7,7 @@ import com.eternia.legends.entity.CrystalStalker;
 import com.eternia.legends.entity.Dragonling;
 import com.eternia.legends.entity.Wisp;
 import com.eternia.legends.item.AncientHeartItem;
+import com.eternia.legends.item.AstralRelicItem;
 import com.eternia.legends.item.MagicWeaponItem;
 import com.eternia.legends.item.NightfangDaggerItem;
 import com.eternia.legends.entity.MoonStag;
@@ -150,7 +151,7 @@ public final class ModRegistry {
     public static final RegistryObject<Item> ARCANE_ESSENCE = ITEMS.register("arcane_essence",
             () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
     public static final RegistryObject<Item> ASTRAL_RELIC = ITEMS.register("astral_relic",
-            () -> new Item(new Item.Properties().rarity(Rarity.EPIC)));
+            () -> new AstralRelicItem(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
     public static final RegistryObject<Item> ELDER_SIGIL = ITEMS.register("elder_sigil",
             () -> new ElderSigilItem(new Item.Properties().rarity(Rarity.EPIC).stacksTo(1)));
     public static final RegistryObject<Item> ASTRAL_GLAIVE = ITEMS.register("astral_glaive",

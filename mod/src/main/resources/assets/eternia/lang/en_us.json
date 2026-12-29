@@ -210,6 +210,7 @@
  "spell.eternia.crystal.3": "Aetherfall",
  "item.eternia.arcane_essence": "Aspect Essence",
  "item.eternia.astral_relic": "Astral Relic",
+ "item.eternia.astral_relic.tooltip": "Offhand: restores 1 extra mana each second.",
  "item.eternia.elder_sigil": "Elder Sigil",
  "item.eternia.elder_sigil.tooltip": "Use on the crystal altar of an Elder Shrine",
  "item.eternia.astral_glaive": "Astral Glaive",

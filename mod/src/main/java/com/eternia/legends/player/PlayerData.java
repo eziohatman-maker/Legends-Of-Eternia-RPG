@@ -213,7 +213,12 @@ public class PlayerData {
     }
 
     public boolean regenMana() {
-        float next = Math.min(maxMana(), mana + Progression.manaPerSecond(stat(Stat.ESPIRITU)) + bonus().regen());
+        return regenMana(0.0f);
+    }
+
+    public boolean regenMana(float flatBonus) {
+        float next = Math.min(maxMana(), mana + Progression.manaPerSecond(stat(Stat.ESPIRITU))
+                + bonus().regen() + Math.max(0.0f, flatBonus));
         if (next == mana) return false;
         mana = next;
         return true;

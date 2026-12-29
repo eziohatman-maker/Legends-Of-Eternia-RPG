@@ -210,6 +210,7 @@
  "spell.eternia.crystal.3": "Caída del éter",
  "item.eternia.arcane_essence": "Esencia de aspecto",
  "item.eternia.astral_relic": "Reliquia astral",
+ "item.eternia.astral_relic.tooltip": "Mano secundaria: recupera 1 de maná adicional cada segundo.",
  "item.eternia.elder_sigil": "Sello ancestral",
  "item.eternia.elder_sigil.tooltip": "Úsalo en el altar de cristal de un santuario ancestral",
  "item.eternia.astral_glaive": "Guja astral",

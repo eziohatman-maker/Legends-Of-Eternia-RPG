@@ -123,7 +123,8 @@ public final class PlayerEvents {
                 RegionIdentity.update(player, data);
                 GuidedMissions.tick(player, data);
                 boolean changed = data.tickCooldown();
-                if (data.regenMana() || changed) Network.sync(player, data);
+                float relicBonus = player.getOffhandItem().is(ModRegistry.ASTRAL_RELIC.get()) ? 1.0f : 0.0f;
+                if (data.regenMana(relicBonus) || changed) Network.sync(player, data);
             });
         }
     }
