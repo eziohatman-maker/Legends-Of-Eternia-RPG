@@ -16,9 +16,9 @@ public final class Keys {
 
     static final KeyMapping MENU = new KeyMapping("key.eternia.menu", GLFW.GLFW_KEY_K, "key.categories.eternia");
 
-    static final KeyMapping CAST = new KeyMapping("key.eternia.cast", GLFW.GLFW_KEY_V, "key.categories.eternia");
-
-    static final KeyMapping NEXT_SPELL = new KeyMapping("key.eternia.next_spell", GLFW.GLFW_KEY_Z, "key.categories.eternia");
+    static final KeyMapping SPELL_ONE = new KeyMapping("key.eternia.spell_one", GLFW.GLFW_KEY_Z, "key.categories.eternia");
+    static final KeyMapping SPELL_TWO = new KeyMapping("key.eternia.spell_two", GLFW.GLFW_KEY_X, "key.categories.eternia");
+    static final KeyMapping SPELL_THREE = new KeyMapping("key.eternia.spell_three", GLFW.GLFW_KEY_C, "key.categories.eternia");
     static final KeyMapping NEXT_ELEMENT = new KeyMapping("key.eternia.next_element", GLFW.GLFW_KEY_G, "key.categories.eternia");
 
     static String name(KeyMapping key) { return key.getTranslatedKeyMessage().getString(); }
@@ -28,30 +28,33 @@ public final class Keys {
         if (player != null) player.connection.sendCommand(command);
     }
 
+    private static void castSpell(int slot) {
+        if (Minecraft.getInstance().getConnection() != null) Network.sendSpell(slot);
+    }
+
     @Mod.EventBusSubscriber(modid = Eternia.MODID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
     public static final class Registration {
         @SubscribeEvent
         public static void register(RegisterKeyMappingsEvent event) {
             event.register(ABILITY);
             event.register(MENU);
-            event.register(CAST);
-            event.register(NEXT_SPELL);
+            event.register(SPELL_ONE);
+            event.register(SPELL_TWO);
+            event.register(SPELL_THREE);
             event.register(NEXT_ELEMENT);
         }
     }
 
-    @Mod.EventBusSubscriber(modid = Eternia.MODID, value = Dist.CLIENT)
+    @Mod.EventBusSubscriber(modid = Eternia.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
     public static final class Input {
         @SubscribeEvent
         public static void tick(TickEvent.ClientTickEvent event) {
             if (event.phase != TickEvent.Phase.END) return;
             while (ABILITY.consumeClick()) Network.sendAbility();
-            while (NEXT_SPELL.consumeClick()) send("eternia ciclo hechizo");
+            while (SPELL_ONE.consumeClick()) castSpell(0);
+            while (SPELL_TWO.consumeClick()) castSpell(1);
+            while (SPELL_THREE.consumeClick()) castSpell(2);
             while (NEXT_ELEMENT.consumeClick()) send("eternia ciclo elemento");
-            while (CAST.consumeClick()) {
-                var player = Minecraft.getInstance().player;
-                if (player != null) player.connection.sendCommand("eternia lanzar");
-            }
             while (MENU.consumeClick()) Minecraft.getInstance().setScreen(new EterniaScreen());
         }
     }

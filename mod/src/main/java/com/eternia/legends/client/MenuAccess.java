@@ -20,7 +20,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /** Boton "Eternia" en el inventario, para abrir el menu sin teclado. */
-@Mod.EventBusSubscriber(modid = Eternia.MODID, value = Dist.CLIENT)
+@Mod.EventBusSubscriber(modid = Eternia.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class MenuAccess {
 
     @SubscribeEvent

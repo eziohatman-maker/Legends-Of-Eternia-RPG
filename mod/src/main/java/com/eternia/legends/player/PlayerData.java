@@ -53,6 +53,7 @@ public class PlayerData {
     public final long[] spellReady = new long[3];   // no se guarda
     public Element lastElement;                     // no se guarda
     public long lastCast = -1000;                   // no se guarda
+    public long lastSpellCastTick = Long.MIN_VALUE; // evita doble lanzamiento en el mismo tick
 
     public Element element() { return element; }
     public int spell() { return spell; }
@@ -209,6 +210,7 @@ public class PlayerData {
 
     public void load(CompoundTag tag) {
         regionId = "";
+        lastSpellCastTick = Long.MIN_VALUE;
         level = Math.max(1, Math.min(Progression.MAX_LEVEL, tag.getInt("level")));
         xp = Math.max(0, tag.getInt("xp"));
         points = Math.max(0, tag.getInt("points"));

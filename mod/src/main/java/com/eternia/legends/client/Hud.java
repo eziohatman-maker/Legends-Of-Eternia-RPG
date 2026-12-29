@@ -160,8 +160,10 @@ public final class Hud {
             }
         }
         if (element != null) {
-            g.drawString(font, Keys.name(Keys.CAST), x + 96, y + 2, 0xFFFFE28A);
-            g.drawString(font, Keys.name(Keys.NEXT_SPELL) + " " + Keys.name(Keys.NEXT_ELEMENT), x + 96, y + 12, 0xFFB8B4CC);
+            g.drawString(font, Keys.name(Keys.SPELL_ONE) + " / " + Keys.name(Keys.SPELL_TWO)
+                    + " / " + Keys.name(Keys.SPELL_THREE), x + 96, y + 2, 0xFFFFE28A);
+            g.drawString(font, Keys.name(Keys.NEXT_ELEMENT) + " " + Component.translatable("hud.eternia.next_element"),
+                    x + 96, y + 12, 0xFFB8B4CC);
         }
     }
 
@@ -232,7 +234,7 @@ public final class Hud {
         }
     }
 
-    @Mod.EventBusSubscriber(modid = Eternia.MODID, value = Dist.CLIENT)
+    @Mod.EventBusSubscriber(modid = Eternia.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
     public static final class HideVanilla {
         @SubscribeEvent
         public static void pre(RenderGuiOverlayEvent.Pre event) {

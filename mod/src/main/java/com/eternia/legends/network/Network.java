@@ -11,7 +11,7 @@ import net.minecraftforge.network.PacketDistributor;
 import net.minecraftforge.network.simple.SimpleChannel;
 
 public final class Network {
-    private static final String VERSION = "3";
+    private static final String VERSION = "4";
     private static final SimpleChannel CHANNEL = NetworkRegistry.newSimpleChannel(
             new ResourceLocation(Eternia.MODID, "main"),
             () -> VERSION, VERSION::equals, VERSION::equals);
@@ -32,6 +32,11 @@ public final class Network {
                 .decoder(AbilityPacket::decode)
                 .consumerMainThread(AbilityPacket::handle)
                 .add();
+        CHANNEL.messageBuilder(CastSpellPacket.class, 3, NetworkDirection.PLAY_TO_SERVER)
+                .encoder(CastSpellPacket::encode)
+                .decoder(CastSpellPacket::decode)
+                .consumerMainThread(CastSpellPacket::handle)
+                .add();
     }
 
     /** Muestra la raza a este jugador y a quienes lo ven. */
@@ -50,6 +55,10 @@ public final class Network {
 
     public static void sendAbility() {
         CHANNEL.sendToServer(new AbilityPacket());
+    }
+
+    public static void sendSpell(int slot) {
+        CHANNEL.sendToServer(new CastSpellPacket(slot));
     }
 
     public static void sync(ServerPlayer player, PlayerData data) {

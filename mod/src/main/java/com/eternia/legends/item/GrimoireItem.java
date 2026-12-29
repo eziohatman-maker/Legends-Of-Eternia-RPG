@@ -2,8 +2,6 @@ package com.eternia.legends.item;
 
 import com.eternia.legends.client.GrimoireRenderer;
 import com.eternia.legends.magic.Magic;
-import com.eternia.legends.network.Network;
-import com.eternia.legends.player.PlayerDataProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -29,7 +27,7 @@ import java.util.function.Consumer;
 
 import java.util.List;
 
-/** Usar: lanza. Agachado + usar: cambia de hechizo y de elemento. */
+/** El uso normal lanza el hechizo seleccionado; las teclas directas usan sus ranuras. */
 public class GrimoireItem extends Item implements GeoItem {
     private static final RawAnimation IDLE = RawAnimation.begin().thenLoop("animation.grimoire.idle");
     private static final RawAnimation CAST = RawAnimation.begin().thenPlay("animation.grimoire.cast");
@@ -66,19 +64,8 @@ public class GrimoireItem extends Item implements GeoItem {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (player instanceof ServerPlayer serverPlayer) {
-            if (serverPlayer.isShiftKeyDown()) {
-                serverPlayer.getCapability(PlayerDataProvider.CAPABILITY).ifPresent(data -> {
-                    data.cycleSpell();
-                    Network.sync(serverPlayer, data);
-                    if (data.element() != null) {
-                        serverPlayer.displayClientMessage(Component.translatable(
-                                "spell.eternia." + data.element().id() + "." + (data.spell() + 1)), true);
-                    }
-                });
-            } else {
-                triggerAnim(serverPlayer, GeoItem.getOrAssignId(stack, (ServerLevel) level), "book", "cast");
-                Magic.cast(serverPlayer);
-            }
+            triggerAnim(serverPlayer, GeoItem.getOrAssignId(stack, (ServerLevel) level), "book", "cast");
+            Magic.cast(serverPlayer);
         }
         return InteractionResultHolder.sidedSuccess(stack, level.isClientSide());
     }

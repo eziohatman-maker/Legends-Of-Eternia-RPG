@@ -20,7 +20,7 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
 
 /** Pasivas y debilidades de cada raza. */
-@Mod.EventBusSubscriber(modid = Eternia.MODID)
+@Mod.EventBusSubscriber(modid = Eternia.MODID, bus = Mod.EventBusSubscriber.Bus.FORGE)
 public final class RaceEvents {
 
     private static Race raceOf(Object entity) {
