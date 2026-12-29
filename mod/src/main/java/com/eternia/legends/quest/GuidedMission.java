@@ -10,7 +10,8 @@ public enum GuidedMission {
     SHRINE_CALL(Objective.AWAKEN_SHRINE, "elder_shrine_regions", 1, 10, 800, "arcane_tome", 1, false),
     SENTINEL_HUNT(Objective.DEFEAT_SENTINEL, "elder_shrine_regions", 1, 15, 1500, "astral_glaive", 1, false),
     STALKER_BOUNTY(Objective.HUNT_STALKERS, "stormpeaks", 3, 2, 200, "crystal_shard", 2, true),
-    STORMPEAKS_SURVIVAL(Objective.SURVIVE_COLD, "stormpeaks", 1, 4, 350, "stormglass_ring", 1, true);
+    STORMPEAKS_SURVIVAL(Objective.SURVIVE_COLD, "stormpeaks", 1, 4, 350, "stormglass_ring", 1, true),
+    FORGOTTEN_ARCHIVE(Objective.FIND_ARCHIVE, "stormpeaks", 1, 6, 500, "astral_relic", 1, false);
 
     public enum Objective {
         ENTER_REGION,
@@ -19,7 +20,8 @@ public enum GuidedMission {
         AWAKEN_SHRINE,
         DEFEAT_SENTINEL,
         HUNT_STALKERS,
-        SURVIVE_COLD
+        SURVIVE_COLD,
+        FIND_ARCHIVE
     }
 
     public final Objective objective;

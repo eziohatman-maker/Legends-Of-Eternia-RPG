@@ -295,5 +295,7 @@
  "message.eternia.cold_overload": "The Stormpeaks cold overwhelms you. Find shelter or drink a Thermal Draught.",
  "message.eternia.thermal_draught": "Warmth returns to your hands.",
  "mission.eternia.stormpeaks_survival.title": "Trial of the Peaks",
- "mission.eternia.stormpeaks_survival.description": "Endure the Stormpeaks until cold exposure reaches 60. Repeatable."
+ "mission.eternia.stormpeaks_survival.description": "Endure the Stormpeaks until cold exposure reaches 60. Repeatable.",
+ "mission.eternia.forgotten_archive.title": "Echoes Beneath the Peaks",
+ "mission.eternia.forgotten_archive.description": "Find the concealed archive behind a cracked wall in a Stormpeaks ruin. One-time."
 }

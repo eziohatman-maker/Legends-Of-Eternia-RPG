@@ -56,14 +56,16 @@ public final class GuidedMissions {
 
         GuidedMission main = nextMain(data);
         if (main != null) offer(player, data, main);
-        boolean hasRepeatable = false;
+        boolean hasSideOffer = false;
         for (GuidedMission mission : GuidedMission.values()) {
-            if (mission.repeatable && data.level() >= mission.requiredLevel) {
+            boolean sideMission = mission.ordinal() >= MAIN_MISSION_COUNT;
+            if (sideMission && data.level() >= mission.requiredLevel
+                    && (mission.repeatable || isAvailable(data, mission))) {
                 offer(player, data, mission);
-                hasRepeatable = true;
+                hasSideOffer = true;
             }
         }
-        if (main == null && !hasRepeatable) {
+        if (main == null && !hasSideOffer) {
             player.sendSystemMessage(Component.translatable("mission.eternia.all_done"));
         }
     }
@@ -116,6 +118,7 @@ public final class GuidedMissions {
             case SURVIVE_COLD -> {
                 if (data.coldExposure() >= 60) complete(player, data, mission);
             }
+            case FIND_ARCHIVE -> findLandmark(player, data, mission, "forgotten_archive");
             case AWAKEN_SHRINE, DEFEAT_SENTINEL, HUNT_STALKERS -> { }
         }
     }
@@ -264,6 +267,7 @@ public final class GuidedMissions {
             case "astral_glaive" -> ModRegistry.ASTRAL_GLAIVE.get();
             case "crystal_shard" -> ModRegistry.CRYSTAL_SHARD.get();
             case "stormglass_ring" -> ModRegistry.STORMGLASS_RING.get();
+            case "astral_relic" -> ModRegistry.ASTRAL_RELIC.get();
             default -> throw new IllegalStateException("Unknown guided mission reward " + mission.rewardItem);
         };
         return new ItemStack(item, mission.rewardCount);
@@ -271,7 +275,8 @@ public final class GuidedMissions {
 
     private static boolean isAvailable(PlayerData data, GuidedMission mission) {
         if (mission.repeatable) return data.level() >= mission.requiredLevel;
-        return nextMain(data) == mission;
+        if (mission.ordinal() < MAIN_MISSION_COUNT) return nextMain(data) == mission;
+        return (data.guidedMissionCompleted & (1 << mission.ordinal())) == 0;
     }
 
     public static GuidedMission nextMain(PlayerData data) {
@@ -292,7 +297,7 @@ public final class GuidedMissions {
     private static String regionFor(GuidedMission mission) {
         return switch (mission.objective) {
             case ENTER_REGION -> mission.target;
-            case COLLECT_SHARDS, HUNT_STALKERS, SURVIVE_COLD -> "stormpeaks";
+            case COLLECT_SHARDS, HUNT_STALKERS, SURVIVE_COLD, FIND_ARCHIVE -> "stormpeaks";
             case FIND_RUIN, AWAKEN_SHRINE, DEFEAT_SENTINEL -> "elder_shrine_regions";
         };
     }

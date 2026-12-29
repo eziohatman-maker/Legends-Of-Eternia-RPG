@@ -4,7 +4,9 @@ import com.eternia.legends.Eternia;
 import com.eternia.legends.core.ModRegistry;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
@@ -108,6 +110,48 @@ public class RuinFeature extends Feature<NoneFeatureConfiguration> {
             container.setLootTable(new ResourceLocation(Eternia.MODID, "chests/forgotten_vault"),
                     random.nextLong());
             container.getPersistentData().putString("eternia_landmark", "ruin");
+            container.setChanged();
+        }
+        if (level.getBiome(base).is(TagKey.create(Registries.BIOME,
+                new ResourceLocation(Eternia.MODID, "stormpeaks"))) && random.nextBoolean()) {
+            buildSecretArchive(level, base, random);
+        }
+    }
+
+    private void buildSecretArchive(WorldGenLevel level, BlockPos base, RandomSource random) {
+        // A cracked two-block wall hides a narrow passage and a second chamber.
+        setBlock(level, base.offset(0, -4, 2), Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState());
+        setBlock(level, base.offset(0, -3, 2), Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState());
+        setBlock(level, base.offset(0, -5, 3), Blocks.DEEPSLATE_BRICKS.defaultBlockState());
+        setBlock(level, base.offset(0, -2, 3), Blocks.DEEPSLATE_BRICKS.defaultBlockState());
+        for (int y = -4; y <= -3; y++) {
+            setBlock(level, base.offset(-1, y, 3), Blocks.DEEPSLATE_BRICKS.defaultBlockState());
+            setBlock(level, base.offset(0, y, 3), Blocks.AIR.defaultBlockState());
+            setBlock(level, base.offset(1, y, 3), Blocks.DEEPSLATE_BRICKS.defaultBlockState());
+        }
+
+        for (int x = -2; x <= 2; x++) {
+            for (int z = 4; z <= 8; z++) {
+                setBlock(level, base.offset(x, -6, z),
+                        random.nextInt(4) == 0 ? Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState()
+                                : Blocks.DEEPSLATE_BRICKS.defaultBlockState());
+                boolean wall = Math.abs(x) == 2 || z == 6 || z == 10;
+                for (int y = -5; y <= -1; y++) {
+                    boolean doorway = z == 4 && x == 0 && (y == -4 || y == -3);
+                    setBlock(level, base.offset(x, y, z), wall && !doorway
+                            ? Blocks.DEEPSLATE_BRICKS.defaultBlockState()
+                            : Blocks.AIR.defaultBlockState());
+                }
+            }
+        }
+        BlockPos archiveChest = base.offset(0, -5, 6);
+        setBlock(level, base.offset(-1, -5, 6), ModRegistry.CRYSTAL_BLOCK.get().defaultBlockState());
+        setBlock(level, base.offset(1, -5, 6), Blocks.SOUL_LANTERN.defaultBlockState());
+        setBlock(level, archiveChest, Blocks.CHEST.defaultBlockState());
+        if (level.getBlockEntity(archiveChest) instanceof RandomizableContainerBlockEntity container) {
+            container.setLootTable(new ResourceLocation(Eternia.MODID, "chests/forgotten_archive"),
+                    random.nextLong());
+            container.getPersistentData().putString("eternia_landmark", "forgotten_archive");
             container.setChanged();
         }
     }

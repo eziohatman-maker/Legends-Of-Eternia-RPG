@@ -295,5 +295,7 @@
  "message.eternia.cold_overload": "El frío de las Cumbres te supera. Busca refugio o bebe un Brebaje Térmico.",
  "message.eternia.thermal_draught": "El calor vuelve a tus manos.",
  "mission.eternia.stormpeaks_survival.title": "Prueba de las Cumbres",
- "mission.eternia.stormpeaks_survival.description": "Resiste el frío de las Cumbres hasta llegar a 60. Repetible."
+ "mission.eternia.stormpeaks_survival.description": "Resiste el frío de las Cumbres hasta llegar a 60. Repetible.",
+ "mission.eternia.forgotten_archive.title": "Ecos bajo las Cumbres",
+ "mission.eternia.forgotten_archive.description": "Encuentra el archivo oculto tras un muro agrietado en una ruina de las Cumbres. Única."
 }
