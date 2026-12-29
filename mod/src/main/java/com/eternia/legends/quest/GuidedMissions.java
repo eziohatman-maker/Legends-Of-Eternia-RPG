@@ -21,6 +21,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
 
 public final class GuidedMissions {
@@ -148,7 +149,7 @@ public final class GuidedMissions {
                 LevelChunk chunk = level.getChunkSource().getChunkNow(x, z);
                 if (chunk == null) continue;
                 for (BlockEntity blockEntity : chunk.getBlockEntities().values()) {
-                    if (!site.equals(blockEntity.getPersistentData().getString(LANDMARK_TAG))) continue;
+                    if (!isLandmark(blockEntity, site)) continue;
                     BlockPos sitePos = blockEntity.getBlockPos();
                     if (sitePos.distSqr(origin) > 18 * 18) continue;
                     data.setGuidedWaypoint(sitePos);
@@ -157,6 +158,13 @@ public final class GuidedMissions {
                 }
             }
         }
+    }
+
+    private static boolean isLandmark(BlockEntity blockEntity, String site) {
+        if (site.equals(blockEntity.getPersistentData().getString(LANDMARK_TAG))) return true;
+        if (!(blockEntity instanceof RandomizableContainerBlockEntity)) return false;
+        String oldLootTable = blockEntity.saveWithFullMetadata().getString("LootTable");
+        return oldLootTable.equals(Eternia.MODID + ":chests/" + site);
     }
 
     public static void onKill(ServerPlayer player, LivingEntity victim) {

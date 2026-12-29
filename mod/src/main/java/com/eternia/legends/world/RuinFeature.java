@@ -3,10 +3,12 @@ package com.eternia.legends.world;
 import com.eternia.legends.Eternia;
 import com.eternia.legends.core.ModRegistry;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.LadderBlock;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
@@ -68,6 +70,45 @@ public class RuinFeature extends Feature<NoneFeatureConfiguration> {
             container.getPersistentData().putString("eternia_landmark", "ruin");
             container.setChanged();
         }
+        if (r.nextInt(3) == 0) buildVault(level, base, r);
         return true;
+    }
+
+    private void buildVault(WorldGenLevel level, BlockPos base, RandomSource random) {
+        for (int x = -2; x <= 2; x++) {
+            for (int z = -2; z <= 2; z++) {
+                setBlock(level, base.offset(x, -6, z),
+                        random.nextInt(5) == 0 ? Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState()
+                                : Blocks.DEEPSLATE_BRICKS.defaultBlockState());
+                boolean wall = Math.abs(x) == 2 || Math.abs(z) == 2;
+                for (int y = -5; y <= -1; y++) {
+                    setBlock(level, base.offset(x, y, z), wall
+                            ? (random.nextInt(4) == 0 ? Blocks.CRACKED_DEEPSLATE_BRICKS.defaultBlockState()
+                                    : Blocks.DEEPSLATE_BRICKS.defaultBlockState())
+                            : Blocks.AIR.defaultBlockState());
+                }
+            }
+        }
+
+        // A supported ladder joins the surface hatch to this small, optional loot room.
+        for (int y = -5; y <= 0; y++) {
+            setBlock(level, base.offset(2, y, 0), Blocks.DEEPSLATE_BRICKS.defaultBlockState());
+            setBlock(level, base.offset(1, y, 0), Blocks.AIR.defaultBlockState());
+        }
+        for (int y = -5; y <= 0; y++) {
+            setBlock(level, base.offset(1, y, 0),
+                    Blocks.LADDER.defaultBlockState().setValue(LadderBlock.FACING, Direction.WEST));
+        }
+        setBlock(level, base.offset(0, -1, -1), Blocks.SOUL_LANTERN.defaultBlockState());
+        setBlock(level, base.offset(-1, -5, -1), ModRegistry.CRYSTAL_BLOCK.get().defaultBlockState());
+
+        BlockPos vaultChest = base.offset(-1, -5, 1);
+        setBlock(level, vaultChest, Blocks.CHEST.defaultBlockState());
+        if (level.getBlockEntity(vaultChest) instanceof RandomizableContainerBlockEntity container) {
+            container.setLootTable(new ResourceLocation(Eternia.MODID, "chests/forgotten_vault"),
+                    random.nextLong());
+            container.getPersistentData().putString("eternia_landmark", "ruin");
+            container.setChanged();
+        }
     }
 }
