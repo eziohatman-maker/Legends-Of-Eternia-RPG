@@ -10,7 +10,6 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LightningBolt;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.monster.Enemy;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.SwordItem;
@@ -54,9 +53,11 @@ public class MagicWeaponItem extends SwordItem {
         ItemStack stack = player.getItemInHand(hand);
         if (level instanceof ServerLevel server) {
             List<LivingEntity> targets = server.getEntitiesOfClass(LivingEntity.class,
-                    player.getBoundingBox().inflate(7), e -> e instanceof Enemy && e.isAlive() && player.hasLineOfSight(e));
-            for (int i = 0; i < 40; i++) {
-                double a = i * Math.PI / 20;
+                    player.getBoundingBox().inflate(7),
+                    e -> e != player && e.isAlive() && player.hasLineOfSight(e));
+            if (targets.size() > 8) targets = targets.subList(0, 8);
+            for (int i = 0; i < 24; i++) {
+                double a = i * Math.PI / 12;
                 server.sendParticles(kind == Kind.FLAME ? ParticleTypes.FLAME
                         : kind == Kind.SOUL ? ParticleTypes.SOUL_FIRE_FLAME
                         : kind == Kind.STORM ? ParticleTypes.ELECTRIC_SPARK : ParticleTypes.END_ROD,

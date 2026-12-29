@@ -8,12 +8,16 @@ import com.eternia.legends.entity.Dragonling;
 import com.eternia.legends.entity.Wisp;
 import com.eternia.legends.item.AncientHeartItem;
 import com.eternia.legends.item.MagicWeaponItem;
+import com.eternia.legends.item.NightfangDaggerItem;
 import com.eternia.legends.entity.MoonStag;
 import com.eternia.legends.item.DestinyOrbItem;
 import com.eternia.legends.item.EternalCrystalItem;
 import com.eternia.legends.item.ElderSigilItem;
+import com.eternia.legends.item.EmberwalkerArmorMaterial;
 import com.eternia.legends.item.GrimoireItem;
+import com.eternia.legends.item.OasisFlaskItem;
 import com.eternia.legends.item.TomeItem;
+import com.eternia.legends.item.WayfinderAmuletItem;
 import com.eternia.legends.world.RuinFeature;
 import com.eternia.legends.world.ElderShrineFeature;
 import net.minecraft.core.registries.Registries;
@@ -25,6 +29,7 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -145,6 +150,28 @@ public final class ModRegistry {
     public static final RegistryObject<Item> ASTRAL_GLAIVE = ITEMS.register("astral_glaive",
             () -> new MagicWeaponItem(MagicWeaponItem.Kind.ASTRAL, 7, -2.3f,
                     new Item.Properties().rarity(Rarity.EPIC)));
+    public static final RegistryObject<Item> STALKER_HIDE = ITEMS.register("stalker_hide",
+            () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> MOONWEAVE_FIBER = ITEMS.register("moonweave_fiber",
+            () -> new Item(new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> WAYFINDER_AMULET = ITEMS.register("wayfinder_amulet",
+            () -> new WayfinderAmuletItem(new Item.Properties().rarity(Rarity.RARE).stacksTo(1)));
+    public static final RegistryObject<Item> OASIS_FLASK = ITEMS.register("oasis_flask",
+            () -> new OasisFlaskItem(new Item.Properties().rarity(Rarity.UNCOMMON).stacksTo(16)));
+    public static final RegistryObject<Item> EMBERWALKER_HOOD = ITEMS.register("emberwalker_hood",
+            () -> new ArmorItem(EmberwalkerArmorMaterial.INSTANCE, ArmorItem.Type.HELMET,
+                    new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> EMBERWALKER_TUNIC = ITEMS.register("emberwalker_tunic",
+            () -> new ArmorItem(EmberwalkerArmorMaterial.INSTANCE, ArmorItem.Type.CHESTPLATE,
+                    new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> EMBERWALKER_LEGGINGS = ITEMS.register("emberwalker_leggings",
+            () -> new ArmorItem(EmberwalkerArmorMaterial.INSTANCE, ArmorItem.Type.LEGGINGS,
+                    new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> EMBERWALKER_BOOTS = ITEMS.register("emberwalker_boots",
+            () -> new ArmorItem(EmberwalkerArmorMaterial.INSTANCE, ArmorItem.Type.BOOTS,
+                    new Item.Properties().rarity(Rarity.UNCOMMON)));
+    public static final RegistryObject<Item> NIGHTFANG_DAGGER = ITEMS.register("nightfang_dagger",
+            () -> new NightfangDaggerItem(new Item.Properties().rarity(Rarity.RARE)));
 
     public static final RegistryObject<CreativeModeTab> TAB = TABS.register("main",
             () -> CreativeModeTab.builder()

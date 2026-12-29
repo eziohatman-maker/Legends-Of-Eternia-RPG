@@ -12,7 +12,7 @@ import net.minecraft.nbt.CompoundTag;
 import java.util.EnumMap;
 
 public class PlayerData {
-    private static final int DATA_VERSION = 3;
+    private static final int DATA_VERSION = 4;
 
     private int level = 1;
     private int xp = 0;
@@ -116,6 +116,16 @@ public class PlayerData {
     public int guidedWaypointX;
     public int guidedWaypointY;
     public int guidedWaypointZ;
+    private int heatExposure;
+
+    public int heatExposure() { return heatExposure; }
+
+    public boolean setHeatExposure(int value) {
+        int next = Math.max(0, Math.min(100, value));
+        if (next == heatExposure) return false;
+        heatExposure = next;
+        return true;
+    }
 
     public BlockPos guidedWaypoint() {
         return hasGuidedWaypoint ? new BlockPos(guidedWaypointX, guidedWaypointY, guidedWaypointZ) : null;
@@ -223,6 +233,7 @@ public class PlayerData {
         tag.putString("guided_mission", guidedMission);
         tag.putInt("guided_mission_progress", guidedMissionProgress);
         tag.putInt("guided_mission_completed", guidedMissionCompleted);
+        tag.putInt("heat_exposure", heatExposure);
         tag.putBoolean("guided_mission_ready", guidedMissionReady);
         tag.putBoolean("guided_waypoint_set", hasGuidedWaypoint);
         if (hasGuidedWaypoint) {
@@ -259,6 +270,7 @@ public class PlayerData {
         guidedMission = tag.getString("guided_mission");
         guidedMissionProgress = Math.max(0, tag.getInt("guided_mission_progress"));
         guidedMissionCompleted = tag.getInt("guided_mission_completed");
+        heatExposure = Math.max(0, Math.min(100, tag.getInt("heat_exposure")));
         guidedMissionReady = tag.getBoolean("guided_mission_ready");
         hasGuidedWaypoint = tag.getBoolean("guided_waypoint_set");
         guidedWaypointX = tag.getInt("guided_waypoint_x");

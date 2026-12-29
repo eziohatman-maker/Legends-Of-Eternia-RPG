@@ -266,5 +266,19 @@
  "mission.eternia.stalker_bounty.title": "Stalker Bounty",
  "mission.eternia.stalker_bounty.description": "Defeat 3 Crystal Stalkers. Repeatable.",
  "mission.eternia.region_hint": "The marker points to a matching region, not an undiscovered structure.",
- "mission.eternia.ruin_hint": "Search the marked region for a ruin; the marker is not an exact ruin location."
+ "mission.eternia.ruin_hint": "Search the marked region for a ruin; the marker is not an exact ruin location.",
+ "item.eternia.stalker_hide": "Stalker Hide",
+ "item.eternia.moonweave_fiber": "Moonweave Fiber",
+ "item.eternia.wayfinder_amulet": "Wayfinder Amulet",
+ "item.eternia.wayfinder_amulet.tooltip": "Offhand: prevents heat buildup and cools you faster.",
+ "item.eternia.oasis_flask": "Oasis Flask",
+ "item.eternia.oasis_flask.tooltip": "Drink to clear heat exposure and restore a little hunger.",
+ "item.eternia.emberwalker_hood": "Emberwalker Hood",
+ "item.eternia.emberwalker_tunic": "Emberwalker Tunic",
+ "item.eternia.emberwalker_leggings": "Emberwalker Leggings",
+ "item.eternia.emberwalker_boots": "Emberwalker Boots",
+ "hud.eternia.heat": "Heat %s%%",
+ "message.eternia.heat_overload": "The Ember Wastes heat overwhelms you. Find shade or drink an Oasis Flask.",
+ "item.eternia.nightfang_dagger": "Nightfang Dagger",
+ "item.eternia.nightfang_dagger.tooltip": "Quick strikes hinder a target. Right-click for an evasive lunge; 5-second cooldown."
 }

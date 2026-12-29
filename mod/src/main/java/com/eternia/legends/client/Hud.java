@@ -194,28 +194,39 @@ public final class Hud {
         }
 
         GuidedMission active = GuidedMission.byId(data.guidedMission);
-        if (active == null) return;
-        Component title = Component.translatable("mission.eternia." + active.id() + ".title");
-        Component description = Component.translatable("mission.eternia." + active.id() + ".description");
-        Component progress = data.guidedMissionReady
-                ? Component.translatable("mission.eternia.hud_ready")
-                : Component.translatable("mission.eternia.progress",
-                        data.guidedMissionProgress, active.goal);
-        BlockPos waypoint = data.guidedWaypoint();
-        Component destination = waypoint == null ? Component.translatable("mission.eternia.no_destination")
-                : Component.translatable("mission.eternia.destination",
-                relativeDirection(player, waypoint), Math.round(Math.sqrt(
-                        Math.pow(waypoint.getX() + 0.5 - player.getX(), 2)
-                                + Math.pow(waypoint.getZ() + 0.5 - player.getZ(), 2))));
-        int w = Math.max(Math.max(font.width(title), font.width(description)),
-                Math.max(font.width(progress), font.width(destination))) + 14;
-        w = Math.min(w, Math.max(150, width - 8));
-        int x = width - w - 4;
-        Ui.frame(g, x, y, w, 40, 0xFF9C7CFF);
-        g.drawString(font, title, x + 7, y + 3, 0xFFFFE28A);
-        g.drawString(font, description, x + 7, y + 13, 0xFFD8D4E8);
-        g.drawString(font, progress, x + 7, y + 23, 0xFFFFFFFF);
-        g.drawString(font, destination, x + 7, y + 31, 0xFFBDF3FF);
+        if (active != null) {
+            Component title = Component.translatable("mission.eternia." + active.id() + ".title");
+            Component description = Component.translatable("mission.eternia." + active.id() + ".description");
+            Component progress = data.guidedMissionReady
+                    ? Component.translatable("mission.eternia.hud_ready")
+                    : Component.translatable("mission.eternia.progress",
+                            data.guidedMissionProgress, active.goal);
+            BlockPos waypoint = data.guidedWaypoint();
+            Component destination = waypoint == null ? Component.translatable("mission.eternia.no_destination")
+                    : Component.translatable("mission.eternia.destination",
+                    relativeDirection(player, waypoint), Math.round(Math.sqrt(
+                            Math.pow(waypoint.getX() + 0.5 - player.getX(), 2)
+                                    + Math.pow(waypoint.getZ() + 0.5 - player.getZ(), 2))));
+            int w = Math.max(Math.max(font.width(title), font.width(description)),
+                    Math.max(font.width(progress), font.width(destination))) + 14;
+            w = Math.min(w, Math.max(150, width - 8));
+            int x = width - w - 4;
+            Ui.frame(g, x, y, w, 40, 0xFF9C7CFF);
+            g.drawString(font, title, x + 7, y + 3, 0xFFFFE28A);
+            g.drawString(font, description, x + 7, y + 13, 0xFFD8D4E8);
+            g.drawString(font, progress, x + 7, y + 23, 0xFFFFFFFF);
+            g.drawString(font, destination, x + 7, y + 31, 0xFFBDF3FF);
+            y += 44;
+        }
+
+        if (data.heatExposure() > 0) {
+            Component heat = Component.translatable("hud.eternia.heat", data.heatExposure());
+            int w = Math.max(90, font.width(heat) + 14);
+            int x = width - w - 4;
+            Ui.frame(g, x, y, w, 15, 0xFFEA783E);
+            g.drawString(font, heat, x + 6, y + 3, 0xFFFFD9A0);
+            Ui.bar(g, x + 6, y + 11, w - 12, 2, data.heatExposure() / 100f, 0xFFEF7538);
+        }
     }
 
     private static String relativeDirection(Player player, BlockPos waypoint) {
